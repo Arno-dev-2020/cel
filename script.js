@@ -4,7 +4,8 @@
 // Leave empty ("") for "made you this very normal card" / "happy birthday".
 const RECIPIENT_NAME = "";
 
-const JUMPSCARE_DURATION_MS = 4500;
+const JUMPSCARE_DURATION_MS = 3200;
+const JUMPSCARE_FALLBACK_MAX_MS = 3800;
 const DEFAULT_AUDIO_DURATION_SEC = 22;
 
 const GIF_SLIDES = [
@@ -48,6 +49,7 @@ const progressDots = [];
 
 let currentStage = "invite";
 let jumpscareTimerId = null;
+let jumpscareFallbackTimerId = null;
 let montageRafId = null;
 let montageStartMs = 0;
 let activeGifIndex = -1;
@@ -322,12 +324,31 @@ function unlockAudioInsideGesture() {
   }
 }
 
+function clearJumpscareTimers() {
+  window.clearTimeout(jumpscareTimerId);
+  jumpscareTimerId = null;
+  window.clearTimeout(jumpscareFallbackTimerId);
+  jumpscareFallbackTimerId = null;
+  jumpscareVideo.removeEventListener("playing", onJumpscarePlaying);
+}
+
+function onJumpscarePlaying() {
+  if (currentStage !== "jumpscare") {
+    return;
+  }
+  window.clearTimeout(jumpscareTimerId);
+  jumpscareTimerId = window.setTimeout(() => {
+    finishJumpscareAndStartMontage();
+  }, JUMPSCARE_DURATION_MS);
+}
+
 function triggerJumpscare() {
   if (currentStage !== "invite") {
     return;
   }
   currentStage = "jumpscare";
 
+  clearJumpscareTimers();
   setThemeColor("#000000");
   setStageVisibility("jumpscare");
 
@@ -337,19 +358,19 @@ function triggerJumpscare() {
   jumpscareVideo.volume = 1;
   jumpscareVideo.currentTime = 0;
 
+  jumpscareVideo.addEventListener("playing", onJumpscarePlaying, { once: true });
+  jumpscareFallbackTimerId = window.setTimeout(() => {
+    finishJumpscareAndStartMontage();
+  }, JUMPSCARE_FALLBACK_MAX_MS);
+
   try {
     const playPromise = jumpscareVideo.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch(() => {});
     }
   } catch {
-    // Ignore autoplay exceptions; timer still advances cleanly to Step 3.
+    // Ignore autoplay exceptions; fallback timer advances cleanly to Step 3.
   }
-
-  window.clearTimeout(jumpscareTimerId);
-  jumpscareTimerId = window.setTimeout(() => {
-    finishJumpscareAndStartMontage();
-  }, JUMPSCARE_DURATION_MS);
 }
 
 function finishJumpscareAndStartMontage() {
@@ -357,6 +378,7 @@ function finishJumpscareAndStartMontage() {
     return;
   }
 
+  clearJumpscareTimers();
   jumpscareVideo.pause();
   try {
     jumpscareVideo.currentTime = 0;
@@ -449,8 +471,7 @@ function showFinale() {
 }
 
 function resetToInvite() {
-  window.clearTimeout(jumpscareTimerId);
-  jumpscareTimerId = null;
+  clearJumpscareTimers();
 
   if (montageRafId !== null) {
     window.cancelAnimationFrame(montageRafId);
