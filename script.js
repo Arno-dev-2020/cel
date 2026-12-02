@@ -9,12 +9,11 @@ const DEFAULT_AUDIO_DURATION_SEC = 22;
 
 const GIF_SLIDES = [
   { file: "yeah this is dog i wanted to wish you a happy birthday.gif", weight: 5.0 },
-  { file: "funny dog  runnig to you.gif", weight: 2.8 },
-  { file: "dog-dance.gif", weight: 2.8 },
-  { file: "happy-birthday-happy-birthday-dog.gif", weight: 2.8 },
-  { file: "mybean.gif", weight: 2.8 },
-  { file: "Funny Happy Birthday Gifs To Share.gif", weight: 2.8 },
-  { file: "old lady teeth come out.gif", weight: 3.0 },
+  { file: "funny dog  runnig to you.gif", weight: 3.0 },
+  { file: "dog-dance.gif", weight: 3.0 },
+  { file: "happy-birthday-happy-birthday-dog.gif", weight: 3.0 },
+  { file: "mybean.gif", weight: 3.0 },
+  { file: "old lady teeth come out.gif", weight: 5.0 },
 ];
 
 const TOTAL_SLIDE_WEIGHT = GIF_SLIDES.reduce((sum, slide) => sum + slide.weight, 0);
