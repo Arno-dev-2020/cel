@@ -1,7 +1,7 @@
 "use strict";
 
 // Personalize her name here (e.g. "Maya"), or pass ?name=Maya in the URL.
-// Leave empty ("") for "made you a very normal birthday card" / "happy birthday".
+// Leave empty ("") for "made you this very normal card" / "happy birthday".
 const RECIPIENT_NAME = "";
 
 const JUMPSCARE_DURATION_MS = 4500;
@@ -62,11 +62,11 @@ function resolveRecipientName() {
 function applyRecipientPersonalization() {
   const name = resolveRecipientName();
   if (name) {
-    inviteHeading.textContent = `made you a very normal birthday card, ${name}`;
+    inviteHeading.textContent = `made you this very normal card, ${name}`;
     montageHeading.textContent = `happy birthday ${name}`;
     document.title = `happy birthday ${name}`;
   } else {
-    inviteHeading.textContent = "made you a very normal birthday card";
+    inviteHeading.textContent = "made you this very normal card";
     montageHeading.textContent = "happy birthday";
     document.title = "happy birthday";
   }
