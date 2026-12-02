@@ -1,21 +1,30 @@
 "use strict";
 
 // Personalize her name here (e.g. "Maya"), or pass ?name=Maya in the URL.
-// Leave empty ("") for "Happy Birthday! 🎂" / "HAPPY BIRTHDAY!! 🎉".
+// Leave empty ("") for "made you a very normal birthday card" / "happy birthday".
 const RECIPIENT_NAME = "";
 
-const JUMPSCARE_DURATION_MS = 2500;
+const JUMPSCARE_DURATION_MS = 4500;
 const DEFAULT_AUDIO_DURATION_SEC = 22;
 
-const GIF_FILES = [
-  "yeah this is dog i wanted to wish you a happy birthday.gif",
-  "funny dog  runnig to you.gif",
-  "dog-dance.gif",
-  "happy-birthday-happy-birthday-dog.gif",
-  "dancing-cat-dance.gif",
-  "mybean.gif",
-  "Funny Happy Birthday Gifs To Share.gif",
+const GIF_SLIDES = [
+  { file: "yeah this is dog i wanted to wish you a happy birthday.gif", weight: 5.0 },
+  { file: "funny dog  runnig to you.gif", weight: 2.8 },
+  { file: "dog-dance.gif", weight: 2.8 },
+  { file: "happy-birthday-happy-birthday-dog.gif", weight: 2.8 },
+  { file: "mybean.gif", weight: 2.8 },
+  { file: "Funny Happy Birthday Gifs To Share.gif", weight: 2.8 },
+  { file: "old lady teeth come out.gif", weight: 3.0 },
 ];
+
+const TOTAL_SLIDE_WEIGHT = GIF_SLIDES.reduce((sum, slide) => sum + slide.weight, 0);
+const SLIDE_THRESHOLDS = (() => {
+  let cumulative = 0;
+  return GIF_SLIDES.map((slide) => {
+    cumulative += slide.weight / TOTAL_SLIDE_WEIGHT;
+    return cumulative;
+  });
+})();
 
 const stageInvite = document.getElementById("stage-invite");
 const stageJumpscare = document.getElementById("stage-jumpscare");
@@ -54,13 +63,13 @@ function resolveRecipientName() {
 function applyRecipientPersonalization() {
   const name = resolveRecipientName();
   if (name) {
-    inviteHeading.textContent = `Happy Birthday ${name}! 🎂`;
-    montageHeading.textContent = `HAPPY BIRTHDAY ${name.toUpperCase()}!! 🎉`;
-    document.title = `Happy Birthday ${name}! 🎂`;
+    inviteHeading.textContent = `made you a very normal birthday card, ${name}`;
+    montageHeading.textContent = `happy birthday ${name}`;
+    document.title = `happy birthday ${name}`;
   } else {
-    inviteHeading.textContent = "Happy Birthday! 🎂";
-    montageHeading.textContent = "HAPPY BIRTHDAY!! 🎉";
-    document.title = "Happy Birthday! 🎂";
+    inviteHeading.textContent = "made you a very normal birthday card";
+    montageHeading.textContent = "happy birthday";
+    document.title = "happy birthday";
   }
 }
 
@@ -94,9 +103,9 @@ function setStageVisibility(targetStage) {
 }
 
 function preloadAssets() {
-  GIF_FILES.forEach((filename, index) => {
+  GIF_SLIDES.forEach(({ file }, index) => {
     const img = document.createElement("img");
-    img.src = toAssetUrl(filename);
+    img.src = toAssetUrl(file);
     img.alt = `Birthday celebration animation ${index + 1}`;
     img.className = "gif-slide";
     img.loading = "eager";
@@ -135,6 +144,15 @@ function setActiveGif(index) {
     dot.classList.toggle("is-active", idx === index);
     dot.classList.toggle("is-done", idx < index);
   });
+}
+
+function getSlideIndexForProgress(progress) {
+  for (let i = 0; i < SLIDE_THRESHOLDS.length; i += 1) {
+    if (progress < SLIDE_THRESHOLDS[i]) {
+      return i;
+    }
+  }
+  return GIF_SLIDES.length - 1;
 }
 
 /* ===========================
@@ -369,10 +387,7 @@ function tickMontage() {
     : (performance.now() - montageStartMs) / 1000;
 
   const progress = Math.min(Math.max(elapsed / totalDuration, 0), 0.9999);
-  const nextIndex = Math.min(
-    GIF_FILES.length - 1,
-    Math.floor(progress * GIF_FILES.length)
-  );
+  const nextIndex = getSlideIndexForProgress(progress);
   setActiveGif(nextIndex);
 
   if (elapsed >= totalDuration) {
@@ -427,7 +442,7 @@ function showFinale() {
     montageRafId = null;
   }
 
-  setActiveGif(GIF_FILES.length - 1);
+  setActiveGif(GIF_SLIDES.length - 1);
   progressDotsContainer.classList.add("is-hidden");
   finaleBlock.classList.add("is-visible");
   finaleBlock.setAttribute("aria-hidden", "false");

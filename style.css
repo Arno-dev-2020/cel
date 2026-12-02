@@ -8,14 +8,15 @@
   --bg-invite: #fdf5f7;
   --ink-primary: #3a242c;
   --ink-muted: #785663;
-  --rose-accent: #e36d93;
-  --rose-accent-hover: #d85a83;
-  --rose-deep: #c84572;
-  --petal-bg: #fff4f7;
-  --petal-border: #efc6d4;
-  --card-border: rgba(232, 169, 187, 0.32);
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rose-heading: #de6690;
+  --rose-deep: #d65884;
+  --rose-pill: #ec82a6;
+  --rose-pill-hover: #e26f96;
+  --petal-bg: #fdebf1;
+  --petal-border: #f5cad8;
+  --petal-text: #b84f73;
+  --card-border: rgba(232, 169, 187, 0.28);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 html,
@@ -58,7 +59,7 @@ body {
 }
 
 /* ===========================
-   Step 1: Cute Invite Bait
+   Step 1: Minimal Invite Bait
    =========================== */
 .stage--invite {
   display: grid;
@@ -66,23 +67,23 @@ body {
   padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
   background-color: var(--bg-invite);
   background-image:
-    radial-gradient(circle at 14% 16%, rgba(248, 211, 224, 0.55) 0%, transparent 48%),
-    radial-gradient(circle at 86% 84%, rgba(253, 232, 216, 0.5) 0%, transparent 48%),
-    radial-gradient(rgba(198, 128, 152, 0.09) 1px, transparent 1px);
+    radial-gradient(circle at 14% 16%, rgba(248, 211, 224, 0.5) 0%, transparent 48%),
+    radial-gradient(circle at 86% 84%, rgba(253, 232, 216, 0.45) 0%, transparent 48%),
+    radial-gradient(rgba(198, 128, 152, 0.08) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 22px 22px;
   transition: opacity 220ms ease, visibility 220ms ease;
   z-index: 10;
 }
 
 .invite-card {
-  width: min(88dvw, 410px);
-  padding: clamp(1.75rem, 1.2rem + 2.5dvw, 2.5rem);
+  width: min(88dvw, 420px);
+  padding: clamp(2rem, 1.5rem + 2.4dvw, 2.75rem) clamp(1.5rem, 1.1rem + 2dvw, 2.25rem);
   background: #ffffff;
   border: 1px solid var(--card-border);
-  border-radius: 28px;
+  border-radius: 24px;
   text-align: center;
   box-shadow:
-    0 24px 48px -18px rgba(173, 86, 117, 0.18),
+    0 24px 48px -18px rgba(173, 86, 117, 0.16),
     0 6px 16px -4px rgba(58, 36, 44, 0.05);
   animation: card-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -98,36 +99,15 @@ body {
   }
 }
 
-.invite-emblem {
-  display: inline-grid;
-  place-items: center;
-  width: 3.1rem;
-  height: 3.1rem;
-  margin-bottom: 0.9rem;
-  border-radius: 999px;
-  background: #fff3f7;
-  border: 1px solid rgba(232, 169, 187, 0.4);
-  font-size: 1.4rem;
-}
-
 .invite-heading {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1.15rem + 1.8dvw, 2.1rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
-  text-wrap: balance;
-}
-
-.invite-subtitle {
-  margin: 0 auto 1.65rem;
-  max-width: 28ch;
-  font-size: clamp(0.95rem, 0.88rem + 0.4dvw, 1.08rem);
+  margin: 0 0 1.45rem;
+  font-family: var(--font-sans);
   font-weight: 500;
-  color: var(--ink-muted);
-  text-wrap: pretty;
+  font-size: clamp(1.2rem, 1rem + 1.1dvw, 1.55rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--rose-heading);
+  text-wrap: balance;
 }
 
 .invite-actions {
@@ -141,13 +121,13 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 48px;
-  padding: 0.75rem 1.85rem;
+  min-block-size: 46px;
+  padding: 0.65rem 1.65rem;
   border-radius: 999px;
   border: 1.5px solid transparent;
-  font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 500;
   line-height: 1.2;
   cursor: pointer;
   user-select: none;
@@ -164,30 +144,30 @@ body {
 }
 
 .btn:focus-visible {
-  outline: 3px solid rgba(227, 109, 147, 0.45);
+  outline: 3px solid rgba(236, 130, 166, 0.45);
   outline-offset: 3px;
 }
 
 .btn-primary {
-  background-color: var(--rose-accent);
+  background-color: var(--rose-pill);
   color: #ffffff;
-  box-shadow: 0 10px 22px -8px rgba(227, 109, 147, 0.55);
+  box-shadow: 0 10px 22px -10px rgba(226, 111, 150, 0.55);
 }
 
 .btn-primary:hover {
-  background-color: var(--rose-accent-hover);
-  box-shadow: 0 12px 24px -8px rgba(216, 90, 131, 0.65);
+  background-color: var(--rose-pill-hover);
+  box-shadow: 0 12px 24px -10px rgba(226, 111, 150, 0.65);
 }
 
 .btn-secondary {
   background-color: var(--petal-bg);
   border-color: var(--petal-border);
-  color: #754959;
+  color: var(--petal-text);
 }
 
 .btn-secondary:hover {
-  background-color: #fde9ef;
-  border-color: #e4aec0;
+  background-color: #fbdce6;
+  border-color: #edb3c6;
 }
 
 /* ===========================
@@ -243,16 +223,16 @@ body {
 
 .montage-header {
   flex: 0 0 auto;
-  padding-top: 0.2rem;
+  padding-top: 0.25rem;
 }
 
 .montage-heading {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.35rem, 1rem + 2.2dvw, 2.25rem);
-  line-height: 1.18;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 1.05rem + 1.8dvw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   text-align: center;
   color: var(--rose-deep);
   text-shadow: 0 2px 12px rgba(255, 255, 255, 0.85);
@@ -328,17 +308,17 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background-color: rgba(200, 69, 114, 0.22);
+  background-color: rgba(214, 88, 132, 0.22);
   transition: width 220ms ease, background-color 220ms ease;
 }
 
 .progress-dot.is-active {
   width: 22px;
-  background-color: var(--rose-accent);
+  background-color: var(--rose-pill);
 }
 
 .progress-dot.is-done {
-  background-color: rgba(227, 109, 147, 0.55);
+  background-color: rgba(236, 130, 166, 0.55);
 }
 
 .finale-block {
@@ -366,25 +346,25 @@ body {
 .finale-message {
   margin: 0;
   max-width: 36ch;
-  font-size: clamp(0.92rem, 0.85rem + 0.35dvw, 1.04rem);
-  font-weight: 600;
-  color: var(--ink-primary);
+  font-size: clamp(0.92rem, 0.85rem + 0.35dvw, 1.02rem);
+  font-weight: 500;
+  color: var(--ink-muted);
   text-wrap: pretty;
 }
 
 .btn-replay {
   min-block-size: 42px;
-  padding: 0.55rem 1.35rem;
+  padding: 0.55rem 1.45rem;
   font-size: 0.92rem;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.9);
   border-color: var(--petal-border);
-  color: var(--rose-deep);
-  box-shadow: 0 8px 18px -10px rgba(173, 86, 117, 0.25);
+  color: var(--petal-text);
+  box-shadow: 0 8px 18px -10px rgba(173, 86, 117, 0.22);
 }
 
 .btn-replay:hover {
   background: #ffffff;
-  border-color: var(--rose-accent);
+  border-color: var(--rose-pill);
 }
 
 @media (prefers-reduced-motion: reduce) {
